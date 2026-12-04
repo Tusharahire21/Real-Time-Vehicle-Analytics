@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import LiveVideoPanel from "./components/LiveVideoPanel";
 import "./App.css";
 
 const API_BASE = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
@@ -149,6 +150,8 @@ export default function App() {
           Backend API Error: {error}. Ensure Flask is running on port 5000.
         </div>
       )}
+
+      <LiveVideoPanel />
 
       <section className="kpi-grid">
         <div className="kpi-card total">

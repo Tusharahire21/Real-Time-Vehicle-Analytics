@@ -60,7 +60,7 @@ The system is organized into five decoupled components:
 - **HSV Color Classification & Smoothing:** Estimates vehicle color (`White`, `Black`, `Grey`, `Red`, `Orange`, `Yellow`, `Green`, `Blue`, `Purple`, `Unknown`) from the inner bounding-box ROI and aggregates per-track votes over time.
 - **Line-Crossing & Direction Counting:** Configurable normalized tripwire (`LINE_X1`, `LINE_Y1`, `LINE_X2`, `LINE_Y2`, `INVERT_DIRECTION`) with `IN` / `OUT` classification and track-level deduplication.
 - **Deduplicated PostgreSQL Persistence:** Reads credentials from `.env` / environment variables (never hardcoded) and prevents duplicate inserts using a bounded in-memory cache plus PostgreSQL transaction advisory locks (`pg_advisory_xact_lock`) and a configurable time window (`DB_DEDUP_WINDOW_SEC`).
-- **REST API & Live Dashboard:** Flask API exposes `/api/health`, `/api/analytics/summary`, and `/api/vehicles`; the React (Vite) frontend displays KPI cards, vehicle type and color breakdowns, filters, and auto-refreshing recent events.
+- **REST API & Live Dashboard:** Flask API exposes `/api/health`, `/api/analytics/summary`, and `/api/vehicles`; the React (Vite) frontend displays a **Live Traffic Feed** (MediaMTX WebRTC/WHEP on `:8889` with native HLS fallback on `:8888` and `LIVE` / `CONNECTING` / `DISCONNECTED` status indicators), KPI cards, vehicle type and color breakdowns, filters, and auto-refreshing recent events.
 
 ---
 
@@ -86,7 +86,9 @@ Vehicle-Analytics/
 │   ├── package.json
 │   ├── vite.config.js               # Proxies /api to http://127.0.0.1:5000
 │   └── src/
-│       ├── App.jsx                  # React dashboard (counts, colors, IN/OUT, auto-refresh)
+│       ├── components/
+│       │   └── LiveVideoPanel.jsx   # MediaMTX WebRTC (WHEP) / HLS live player
+│       ├── App.jsx                  # React dashboard (live video, counts, colors, IN/OUT)
 │       ├── App.css
 │       ├── index.css
 │       └── main.jsx
@@ -173,6 +175,7 @@ Open separate PowerShell terminals in the project root:
 ```powershell
 .\mediamtx\mediamtx.exe .\mediamtx\mediamtx.yml
 ```
+MediaMTX listens for RTSP on `:8554`, WebRTC (WHEP) on `:8889`, and HLS on `:8888`.
 
 ### Terminal 2 — Publish Video Stream via FFmpeg
 ```powershell
@@ -203,7 +206,7 @@ Available endpoints:
 cd frontend
 npm run dev
 ```
-Open **http://127.0.0.1:5173** in your browser.
+Open **http://127.0.0.1:5173** in your browser. The **Live Traffic Feed** section connects to `http://127.0.0.1:8889/traffic/whep` (MediaMTX WebRTC) to play the live `rtsp://127.0.0.1:8554/traffic` stream and clearly indicates that bounding boxes/track IDs/colors are rendered in the Python pipeline's OpenCV window unless `VITE_ANNOTATED_STREAM_URL` is configured.
 
 ---
 

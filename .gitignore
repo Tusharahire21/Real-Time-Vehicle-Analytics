@@ -15,7 +15,10 @@ env/
 .env.local
 .env.*.local
 *.key
+*.crt
 *.pem
+auto.key
+auto.crt
 mediamtx/auto.key
 mediamtx/auto.crt
 
