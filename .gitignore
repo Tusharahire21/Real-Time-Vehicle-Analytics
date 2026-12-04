@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+venv/
+.venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+mediamtx/auto.key
+mediamtx/auto.crt
+
+# Models, Binaries & Large Media
+*.pt
+*.pth
+*.onnx
+*.engine
+*.weights
+models/*.onnx
+models/*.pt
+streaming/*.mp4
+streaming/*.mkv
+streaming/mediamtx.exe
+streaming/LICENSE
+mediamtx/mediamtx.exe
+
+# Logs & Temporary Files
+logs/*.log
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+
+# Node / Frontend Build & Dist
+node_modules/
+frontend/node_modules/
+build/
+dist/
+frontend/build/
+frontend/dist/
+frontend/.vite/
+
+# OS
+Thumbs.db
+.DS_Store
+
